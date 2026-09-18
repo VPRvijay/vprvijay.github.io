@@ -131,10 +131,10 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.7 }}
           className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed mb-8"
         >
-          I'm a{" "}
-          <span className="text-foreground font-medium">3rd-year B.Tech student</span>{" "}
-          in AI &amp; Data Science at T.J. Institute of Technology. I build Python
-          systems, wrangle data pipelines, and prepare for product-scale engineering roles.
+          I’m a <span className="text-foreground font-medium">final-year B.Tech student</span>{" "}
+          in AI &amp; Data Science at Thangavelu Engineering College, with a strong interest in building
+          intelligent, data-driven systems. I work across Python, analytics, and backend-focused problem solving
+          to turn ideas into practical products.
         </motion.p>
 
         <motion.div
@@ -150,7 +150,7 @@ export function Hero() {
           <span className="text-[hsl(0_0%_25%)]">·</span>
           <span>B.Tech AI &amp; DS · 2027</span>
           <span className="text-[hsl(0_0%_25%)]">·</span>
-          <span>200+ LeetCode</span>
+          <span>5+ LeetCode</span>
         </motion.div>
 
         <motion.div

@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const STATS = [
-  { raw: 200, suffix: "+", label: "LeetCode solved" },
-  { raw: 5,   suffix: "",  label: "Projects built"  },
-  { raw: 5,   suffix: "",  label: "Certifications"  },
-  { raw: 2027, suffix: "", label: "Graduation"       },
+  { raw: 5, suffix: "+", label: "LeetCode solved" },
+  { raw: 5, suffix: "", label: "Projects built" },
+  { raw: 5, suffix: "", label: "Certifications" },
+  { raw: 2027, suffix: "", label: "Graduation" },
 ];
 
 const GLASS: React.CSSProperties = {
@@ -77,9 +77,9 @@ export function About() {
               className="space-y-5 text-muted-foreground leading-relaxed"
             >
               {[
-                <>I'm a 3rd-year B.Tech student specialising in{" "}<span className="text-foreground font-medium">AI & Data Science</span> at T.J. Institute of Technology, Chennai. My core focus sits at the intersection of machine learning algorithms and scalable backend architectures.</>,
-                <>I'm actively building my foundations in Data Structures & Algorithms — having solved <span className="font-mono text-foreground font-semibold">200+</span> LeetCode problems — and working toward engineering roles at product-driven companies.</>,
-                <>Outside of coursework I've completed internships with <span className="text-foreground">CodSoft</span>, <span className="text-foreground">Infosys Springboard</span>, and the <span className="text-foreground">Tamizhan Skills RISE Program</span>, earning certifications in Big Data, AI, and Python.</>,
+                <>I’m a final-year B.Tech student specialising in{" "}<span className="text-foreground font-medium">AI & Data Science</span> at Thangavelu Engineering College, Chennai. My work focuses on building intelligent systems that combine machine learning with scalable, production-ready backend logic.</>,
+                <>I’m actively strengthening my foundation in Data Structures & Algorithms — with <span className="font-mono text-foreground font-semibold">5+</span> LeetCode problems solved — while preparing for engineering roles in product-driven teams.</>,
+                <>Beyond coursework, I’ve completed internships with <span className="text-foreground">CodSoft</span>, <span className="text-foreground">Infosys Springboard</span>, and the <span className="text-foreground">Tamizhan Skills RISE Program</span>, earning certifications in Big Data, AI, and Python.</>,
               ].map((para, i) => (
                 <motion.p
                   key={i}
