@@ -150,7 +150,7 @@ export function Hero() {
           <span className="text-[hsl(0_0%_25%)]">·</span>
           <span>B.Tech AI &amp; DS · 2027</span>
           <span className="text-[hsl(0_0%_25%)]">·</span>
-          <span>5+ LeetCode</span>
+          <span>18+ LeetCode</span>
         </motion.div>
 
         <motion.div

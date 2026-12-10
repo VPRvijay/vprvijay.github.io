@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const STATS = [
-  { raw: 5, suffix: "+", label: "LeetCode solved" },
+  { raw: 18, suffix: "+", label: "LeetCode solved" },
   { raw: 5, suffix: "", label: "Projects built" },
   { raw: 5, suffix: "", label: "Certifications" },
   { raw: 2027, suffix: "", label: "Graduation" },
@@ -78,7 +78,7 @@ export function About() {
             >
               {[
                 <>I’m a final-year B.Tech student specialising in{" "}<span className="text-foreground font-medium">AI & Data Science</span> at Thangavelu Engineering College, Chennai. My work focuses on building intelligent systems that combine machine learning with scalable, production-ready backend logic.</>,
-                <>I’m actively strengthening my foundation in Data Structures & Algorithms — with <span className="font-mono text-foreground font-semibold">5+</span> LeetCode problems solved — while preparing for engineering roles in product-driven teams.</>,
+                <>I’m actively strengthening my foundation in Data Structures & Algorithms — with <span className="font-mono text-foreground font-semibold">18+</span> LeetCode problems solved — while preparing for engineering roles in product-driven teams.</>,
                 <>Beyond coursework, I’ve completed internships with <span className="text-foreground">CodSoft</span>, <span className="text-foreground">Infosys Springboard</span>, and the <span className="text-foreground">Tamizhan Skills RISE Program</span>, earning certifications in Big Data, AI, and Python.</>,
               ].map((para, i) => (
                 <motion.p

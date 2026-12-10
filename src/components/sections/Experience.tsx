@@ -11,7 +11,7 @@ const ITEMS = [
 
 const EDUCATION = {
   degree:  "B.Tech — AI & Data Science",
-  college: "T.J. Institute of Technology, Chennai",
+  college: "Thangavelu Engineering College, Chennai",
   year:    "2023 – 2027",
 };
 
