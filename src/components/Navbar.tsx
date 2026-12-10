@@ -57,12 +57,12 @@ export function Navbar() {
             vijay<span className="text-muted-foreground">.dev</span>
           </span>
           <span
-            className="inline-flex items-center gap-1.5 ml-1 text-muted-foreground"
+            className="inline-flex items-center gap-1.5 ml-2 rounded-md border border-primary/30 bg-primary/10 px-2 py-1 text-foreground transition-colors hover:border-primary/60"
             role="img"
             aria-label="Website visit count"
             title={import.meta.env.PROD ? "Website visits" : "Visit count is shown on the published site"}
           >
-            <Eye size={14} aria-hidden="true" />
+            <Eye size={16} aria-hidden="true" />
             {import.meta.env.PROD ? (
               <img
                 src="https://hits.sh/vprvijay.github.io.svg?label=visits&color=737373&labelColor=111111&style=flat-square"
