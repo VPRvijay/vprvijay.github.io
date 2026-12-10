@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Bot, Loader2 } from "lucide-react";
 
-const API_URL = "https://vijay-portfolio-chatbot.onrender.com/chat";
+const API_URL = import.meta.env.VITE_CHAT_API_URL || "https://vijay-vn.apps.bot-hosting.cloud/chat";
 
 interface Message {
   id: number;
@@ -32,7 +32,7 @@ export function ChatWidget() {
     if (isOpen && messages.length === 0) {
       setMessages([{
         id: ++idRef.current,
-        text: "Hi! I'm Vijay's AI assistant. Ask me about his skills, projects, experience, or anything else! 👋",
+        text: "Hi! I'm V-N, Vijay's AI assistant. Ask me about his skills, projects, experience, or anything else! 👋",
         isUser: false,
       }]);
     }
@@ -47,6 +47,16 @@ export function ChatWidget() {
     const text = input.trim();
     if (!text || isLoading) return;
 
+    if (!API_URL) {
+      setMessages(prev => [...prev, {
+        id: ++idRef.current,
+        text: "The chat service hasn't been configured yet. Please try again later.",
+        isUser: false,
+        isError: true,
+      }]);
+      return;
+    }
+
     const userMsg: Message = { id: ++idRef.current, text, isUser: true };
     setMessages(prev => [...prev, userMsg]);
     setInput("");
@@ -56,16 +66,30 @@ export function ChatWidget() {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          message: text,
+          history: messages
+            .filter(message => !message.isError)
+            .map(message => ({
+              role: message.isUser ? "user" : "assistant",
+              content: message.text,
+            }))
+            .slice(-10),
+        }),
       });
 
-      if (!res.ok) throw new Error("Server error");
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(typeof data.error === "string" ? data.error : "The chat service is unavailable.");
+      }
+      if (typeof data.reply !== "string" || !data.reply.trim()) {
+        throw new Error("The chat service returned an empty reply.");
+      }
       setMessages(prev => [...prev, { id: ++idRef.current, text: data.reply, isUser: false }]);
-    } catch {
+    } catch (error) {
       setMessages(prev => [...prev, {
         id: ++idRef.current,
-        text: "Sorry, couldn't reach the server. Please try again!",
+        text: error instanceof Error ? error.message : "Sorry, couldn't reach the server. Please try again!",
         isUser: false,
         isError: true,
       }]);
@@ -106,8 +130,8 @@ export function ChatWidget() {
                   <Bot size={15} className="text-foreground" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground leading-none">Vijay's AI</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">Ask me anything</p>
+                  <p className="text-sm font-semibold text-foreground leading-none">V-N</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Vijay's AI assistant</p>
                 </div>
               </div>
               <button
@@ -200,7 +224,7 @@ export function ChatWidget() {
                   e.target.style.height = Math.min(e.target.scrollHeight, 80) + "px";
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about Vijay..."
+                placeholder="Ask V-N about Vijay..."
                 rows={1}
                 disabled={isLoading}
                 className="flex-1 resize-none text-sm bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-none leading-relaxed py-2 px-3 rounded-lg border transition-colors"
@@ -247,7 +271,7 @@ export function ChatWidget() {
           border: "1px solid hsl(var(--primary) / 0.25)",
           boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
         }}
-        aria-label="Toggle AI chat"
+        aria-label="Toggle V-N chat"
       >
         
 
