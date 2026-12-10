@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Eye, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "#about",      label: "About",      num: "01" },
@@ -55,6 +55,23 @@ export function Navbar() {
           <span className="w-2 h-2 rounded-full bg-primary pulse-dot" />
           <span className="font-mono text-sm font-medium text-foreground">
             vijay<span className="text-muted-foreground">.dev</span>
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5 ml-1 text-muted-foreground"
+            role="img"
+            aria-label="Website visit count"
+            title={import.meta.env.PROD ? "Website visits" : "Visit count is shown on the published site"}
+          >
+            <Eye size={14} aria-hidden="true" />
+            {import.meta.env.PROD ? (
+              <img
+                src="https://hits.sh/vprvijay.github.io.svg?label=visits&color=737373&labelColor=111111&style=flat-square"
+                alt=""
+                className="h-4 w-auto"
+              />
+            ) : (
+              <span className="font-mono text-xs" aria-hidden="true">--</span>
+            )}
           </span>
         </a>
 
